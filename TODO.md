@@ -19,10 +19,14 @@
 - [x] Screen 1 `Security Scanner` 1차 구현
 - [x] Security Scanner 화면을 feature 컴포넌트 단위로 분리
 - [x] Security Scanner 데이터 레이어를 `types / fixtures / mappers / index`로 분리
+- [x] Railway 배포된 scanner backend용 프론트 프록시 API 추가
+- [x] Security Scanner 입력창과 실제 scan action 연결
 - [x] 관련 한국어 문서 작성:
   - `docs/trust-scope/01-security-scanner-data-layer.md`
   - `docs/figma-auth-security/01-implementation-strategy.md`
   - `docs/figma-auth-security/02-screen-01-plan.md`
+  - `docs/trust-scope/02-security-scanner-backend-architecture.md`
+  - `docs/trust-scope/03-security-scanner-frontend-backend-integration.md`
 
 ## 지금 바로 해야 할 일
 
@@ -43,8 +47,8 @@
 - [ ] 실제 API 응답을 가정한 mapper 확장
 - [ ] 상호작용 범위 확정:
   - 탭 전환
-  - PDF 버튼 동작
   - 네비게이션 active 처리
+- [ ] PDF 버튼 동작
 
 ### Screen 2
 
@@ -82,7 +86,7 @@
 
 ## 데이터 / API 준비
 
-- [ ] Security Scanner API 계약 초안 정의
+- [x] Security Scanner API 계약 초안 정의
 - [ ] Security Scanner 백엔드 시작 방식 확정:
   - 앱 내부 TypeScript MVP
   - 별도 Rust scanner service
@@ -110,6 +114,7 @@
 ## 문서화
 
 - [x] Security Scanner 백엔드 아키텍처 초안 작성
+- [x] Security Scanner 프론트-백엔드 연동 문서 작성
 - [ ] Screen 2 계획 문서 추가
 - [ ] Screen 3 계획 문서 추가
 - [ ] Screen 4 계획 문서 추가

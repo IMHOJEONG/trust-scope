@@ -8,6 +8,8 @@ export type {
 	ScannerMetric,
 	ScannerMetricTone,
 	SecurityScannerApiResponse,
+	SecurityScannerHealthResponse,
+	SecurityScannerScanRequest,
 	SecurityScannerScreenData,
 	TrustScopeNavIcon,
 	TrustScopeNavItem,

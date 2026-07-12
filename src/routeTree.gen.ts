@@ -31,6 +31,8 @@ import { Route as ExampleTalksSlugRouteImport } from './routes/example/talks.$sl
 import { Route as ExampleSpeakersSlugRouteImport } from './routes/example/speakers.$slug'
 import { Route as DemoFormSimpleRouteImport } from './routes/demo/form.simple'
 import { Route as DemoFormAddressRouteImport } from './routes/demo/form.address'
+import { Route as ApiTrustScopeScansRouteImport } from './routes/api/trust-scope/scans'
+import { Route as ApiTrustScopeHealthRouteImport } from './routes/api/trust-scope/health'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
 const AboutRoute = AboutRouteImport.update({
@@ -144,6 +146,16 @@ const DemoFormAddressRoute = DemoFormAddressRouteImport.update({
   path: '/demo/form/address',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTrustScopeScansRoute = ApiTrustScopeScansRouteImport.update({
+  id: '/api/trust-scope/scans',
+  path: '/api/trust-scope/scans',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTrustScopeHealthRoute = ApiTrustScopeHealthRouteImport.update({
+  id: '/api/trust-scope/health',
+  path: '/api/trust-scope/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   id: '/api/auth/$',
   path: '/api/auth/$',
@@ -167,6 +179,8 @@ export interface FileRoutesByFullPath {
   '/speakers/': typeof SpeakersIndexRoute
   '/talks/': typeof TalksIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/trust-scope/health': typeof ApiTrustScopeHealthRoute
+  '/api/trust-scope/scans': typeof ApiTrustScopeScansRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
   '/example/speakers/$slug': typeof ExampleSpeakersSlugRoute
@@ -192,6 +206,8 @@ export interface FileRoutesByTo {
   '/speakers': typeof SpeakersIndexRoute
   '/talks': typeof TalksIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/trust-scope/health': typeof ApiTrustScopeHealthRoute
+  '/api/trust-scope/scans': typeof ApiTrustScopeScansRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
   '/example/speakers/$slug': typeof ExampleSpeakersSlugRoute
@@ -218,6 +234,8 @@ export interface FileRoutesById {
   '/speakers/': typeof SpeakersIndexRoute
   '/talks/': typeof TalksIndexRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/trust-scope/health': typeof ApiTrustScopeHealthRoute
+  '/api/trust-scope/scans': typeof ApiTrustScopeScansRoute
   '/demo/form/address': typeof DemoFormAddressRoute
   '/demo/form/simple': typeof DemoFormSimpleRoute
   '/example/speakers/$slug': typeof ExampleSpeakersSlugRoute
@@ -245,6 +263,8 @@ export interface FileRouteTypes {
     | '/speakers/'
     | '/talks/'
     | '/api/auth/$'
+    | '/api/trust-scope/health'
+    | '/api/trust-scope/scans'
     | '/demo/form/address'
     | '/demo/form/simple'
     | '/example/speakers/$slug'
@@ -270,6 +290,8 @@ export interface FileRouteTypes {
     | '/speakers'
     | '/talks'
     | '/api/auth/$'
+    | '/api/trust-scope/health'
+    | '/api/trust-scope/scans'
     | '/demo/form/address'
     | '/demo/form/simple'
     | '/example/speakers/$slug'
@@ -295,6 +317,8 @@ export interface FileRouteTypes {
     | '/speakers/'
     | '/talks/'
     | '/api/auth/$'
+    | '/api/trust-scope/health'
+    | '/api/trust-scope/scans'
     | '/demo/form/address'
     | '/demo/form/simple'
     | '/example/speakers/$slug'
@@ -321,6 +345,8 @@ export interface RootRouteChildren {
   SpeakersIndexRoute: typeof SpeakersIndexRoute
   TalksIndexRoute: typeof TalksIndexRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiTrustScopeHealthRoute: typeof ApiTrustScopeHealthRoute
+  ApiTrustScopeScansRoute: typeof ApiTrustScopeScansRoute
   DemoFormAddressRoute: typeof DemoFormAddressRoute
   DemoFormSimpleRoute: typeof DemoFormSimpleRoute
   ExampleSpeakersSlugRoute: typeof ExampleSpeakersSlugRoute
@@ -486,6 +512,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoFormAddressRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/trust-scope/scans': {
+      id: '/api/trust-scope/scans'
+      path: '/api/trust-scope/scans'
+      fullPath: '/api/trust-scope/scans'
+      preLoaderRoute: typeof ApiTrustScopeScansRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/trust-scope/health': {
+      id: '/api/trust-scope/health'
+      path: '/api/trust-scope/health'
+      fullPath: '/api/trust-scope/health'
+      preLoaderRoute: typeof ApiTrustScopeHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/auth/$': {
       id: '/api/auth/$'
       path: '/api/auth/$'
@@ -513,6 +553,8 @@ const rootRouteChildren: RootRouteChildren = {
   SpeakersIndexRoute: SpeakersIndexRoute,
   TalksIndexRoute: TalksIndexRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiTrustScopeHealthRoute: ApiTrustScopeHealthRoute,
+  ApiTrustScopeScansRoute: ApiTrustScopeScansRoute,
   DemoFormAddressRoute: DemoFormAddressRoute,
   DemoFormSimpleRoute: DemoFormSimpleRoute,
   ExampleSpeakersSlugRoute: ExampleSpeakersSlugRoute,

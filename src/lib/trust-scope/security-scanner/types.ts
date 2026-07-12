@@ -62,6 +62,15 @@ export type SecurityScannerScreenData = {
 	auditEntries: AuditLogEntry[];
 };
 
+export type SecurityScannerScanRequest = {
+	url: string;
+};
+
+export type SecurityScannerHealthResponse = {
+	service: string;
+	status: string;
+};
+
 export type SecurityScannerApiResponse = {
 	brand?: SecurityScannerScreenData["brand"];
 	address?: string;
